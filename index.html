@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inlotrans - Registro Salida de Vehículos</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f6;
+      padding: 20px;
+    }
+
+    .form-container {
+      max-width: 520px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 8px;
+      border-top: 6px solid #1f3c88;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      display: block;
+      margin: 0 auto 10px;
+      max-width: 160px;
+    }
+
+    .company {
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+      color: #1f3c88;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #1f3c88;
+    }
+
+    .info-text {
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 18px;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #bbb;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .required {
+      color: red;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      background: #1f3c88;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      background: #162e66;
+    }
+
+    .footer-note {
+      margin-top: 15px;
+      font-size: 11px;
+      color: #777;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="form-container">
+
+    <!-- LOGO -->
+    <img src="logo.png" alt="Logo Inlotrans" class="logo">
+
+    <div class="company">INLOTRANS</div>
+    <h2>Registro Salida de Vehículos</h2>
+
+    <p class="info-text">
+      Cuando envíe este formulario, no recopilará automáticamente sus detalles, 
+      como el nombre y la dirección de correo electrónico, a menos que lo proporcione usted mismo.
+      <br><br>
+      <strong>Campos marcados con * son obligatorios.</strong>
+    </p>
+
+    <!-- FORMULARIO CONECTADO A PHP -->
+    <form action="guardarsalida.php" method="POST">
+
+      <!-- USUARIO -->
+      <label for="usuario">
+        1. Usuario <span class="required">*</span>
+      </label>
+      <select id="usuario" name="usuario" required>
+        <option value="">Seleccione un usuario</option>
+        <option value="Tatiana Marentes">Tatiana Marentes</option>
+        <option value="Gerardo Garcia">Gerardo Garcia</option>
+        <option value="Jorge Garcia">Jorge Garcia</option>
+        <option value="Luis Milanes">Luis Milanes</option>
+      </select>
+
+      <!-- PLACA -->
+      <label for="placa">
+        2. Placa <span class="required">*</span>
+      </label>
+      <input 
+        type="text" 
+        id="placa" 
+        name="placa" 
+        placeholder="Ej: ABC123" 
+        required
+      >
+
+      <!-- OBSERVACIONES -->
+      <label for="observaciones">
+        3. Observaciones
+      </label>
+      <textarea 
+        id="observaciones" 
+        name="observaciones" 
+        placeholder="Escriba aquí cualquier novedad u observación"
+      ></textarea>
+
+      <button type="submit">Registrar salida</button>
+
+    </form>
+
+    <div class="footer-note">
+      Sistema interno Inlotrans – Control de Salida de Vehículos
+    </div>
+
+  </div>
+
+</body>
+</html>
